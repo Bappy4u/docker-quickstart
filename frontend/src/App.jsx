@@ -9,9 +9,8 @@ function App() {
   const [error, setError] = useState(null)
 
   useEffect(() => {
-    // Assuming the backend is running on localhost:5000
-    // In a Docker environment, you might need to use the service name or a proxy
-    fetch('http://localhost:5000/api/data')
+    const backendUrl = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000';
+    fetch(`${backendUrl}/api/data`)
       .then(res => {
         if (!res.ok) throw new Error('Failed to fetch')
         return res.json()
@@ -49,7 +48,7 @@ function App() {
         )}
       </div>
       <p className="read-the-docs">
-        Connected to backend on port 5000
+        Connected to backend at {import.meta.env.VITE_BACKEND_URL || 'http://localhost:5000'}
       </p>
     </>
   )

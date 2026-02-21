@@ -3,8 +3,11 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+    environment:
+      - PORT=${BACKEND_PORT}
+      - HOST=${BACKEND_HOST}
     ports:
-      - "5000:5000"
+      - "${BACKEND_PORT}:${BACKEND_PORT}"
     develop:
       watch:
         - action: rebuild
@@ -21,8 +24,12 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+    environment:
+      - VITE_PORT=${FRONTEND_PORT}
+      - VITE_HOST=${FRONTEND_HOST}
+      - VITE_BACKEND_URL=${VITE_BACKEND_URL}
     ports:
-      - "3002:3002"
+      - "${FRONTEND_PORT}:${FRONTEND_PORT}"
     depends_on:
       - backend
     develop:
