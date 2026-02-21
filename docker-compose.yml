@@ -1,4 +1,13 @@
 services:
+  db:
+    image: mongo:latest
+    ports:
+      - "${DB_PORT}:27017"
+    volumes:
+      - ./mongo-data:/data/db
+    networks:
+      - app-network
+
   backend:
     image: ${DOCKER_HUB_USER:-yourusername}/sample-backend:latest
     build:
@@ -7,8 +16,11 @@ services:
     environment:
       - PORT=${BACKEND_PORT}
       - HOST=${BACKEND_HOST}
+      - MONGO_URI=${MONGO_URI}
     ports:
       - "${BACKEND_PORT}:${BACKEND_PORT}"
+    depends_on:
+      - db
     develop:
       watch:
         - action: rebuild
@@ -49,3 +61,5 @@ services:
 networks:
   app-network:
     driver: bridge
+
+

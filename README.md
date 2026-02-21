@@ -4,6 +4,7 @@ A complete full-stack boilerplate with a Node.js Express backend and a React (Vi
 
 ## 🚀 Features
 - **Express Backend**: Fast and minimal API.
+- **MongoDB Database**: Persistent storage for your data.
 - **Vite/React Frontend**: Optimized for speed and HMR.
 - **Docker Compose**: Single command to start everything.
 - **Docker Compose Watch**: Auto-sync local changes to containers.
@@ -40,6 +41,7 @@ docker compose up --watch
 ```
 - **Frontend**: http://localhost:3002
 - **Backend**: http://localhost:5000/api/data
+- **Database**: Port 27017 (mapped from localhost)
 
 ---
 
@@ -66,6 +68,8 @@ docker compose push
 |----------|-------------|---------|
 | `BACKEND_PORT` | Port for the backend service | `5000` |
 | `FRONTEND_PORT` | Port for the frontend service | `3002` |
+| `DB_PORT` | Port for the database service | `27017` |
+| `MONGO_URI` | MongoDB Connection String | `mongodb://db:27017/mydatabase` |
 | `VITE_BACKEND_URL` | URL browser uses to call API | `http://localhost:5000` |
 | `DOCKER_HUB_USER` | Your Docker Hub Username | `yourusername` |
 
