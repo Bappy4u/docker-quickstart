@@ -1,42 +1,75 @@
-# Sample Docker Project
+# Full Stack Dockerized Project
 
-This project consists of a Node.js Express backend and a React (Vite) frontend, both configured to be "Docker-ready".
+A complete full-stack boilerplate with a Node.js Express backend and a React (Vite) frontend, fully containerized with Docker and optimized for both development and production.
 
-## Project Structure
+## 🚀 Features
+- **Express Backend**: Fast and minimal API.
+- **Vite/React Frontend**: Optimized for speed and HMR.
+- **Docker Compose**: Single command to start everything.
+- **Docker Compose Watch**: Auto-sync local changes to containers.
+- **Environment Driven**: Centralized config in `.env`.
+- **Docker Hub Ready**: Built-in support for tagging and pushing images.
 
-- `/backend`: Node.js Express server.
-  - Port: `5000`
-  - Host: `0.0.0.0`
-  - Endpoint: `GET /api/data`
-- `/frontend`: React (Vite) application.
-  - Port: `3002`
-  - Host: `0.0.0.0`
-  - Connects to backend at `http://localhost:5000/api/data`
+---
 
-## Docker Compose
+## 🛠️ Project Structure
+- `/backend`: Node.js Express API.
+- `/frontend`: React + Vite UI.
+- `docker-compose.yml`: Main orchestration file.
+- `.env`: Local environment variables (not committed).
+- `.env.example`: Template for environment variables.
 
-This project is configured to run using Docker Compose, including support for **Docker Compose Watch** for a seamless development experience.
+---
 
-### Running the Project
-To start both the backend and frontend services:
-```powershell
-docker compose up -d
+## 🏃 Getting Started
+
+### 1. Prerequisites
+Ensure you have [Docker Desktop](https://www.docker.com/products/docker-desktop/) installed and running.
+
+### 2. Setup Environment
+Copy the example environment file:
+```bash
+cp .env.example .env
 ```
+*Tip: Open `.env` and adjust your DOCKER_HUB_USER if you plan to push images.*
 
-### Development with Watch Mode
-To enable automatic synchronization of your local changes to the containers:
-```powershell
+### 3. Run for Development
+To start the services with **hot-reloading (Watch Mode)**:
+```bash
 docker compose up --watch
 ```
-
-- **Backend**: Automatically restarts when files change (except `node_modules`). Rebuilds on `package.json` changes.
-- **Frontend**: Synchronizes source files directly, allowing Vite's Hot Module Replacement (HMR) to update the app instantly. Rebuilds on `package.json` changes.
-
-## Project URLs
 - **Frontend**: http://localhost:3002
-- **Backend API**: http://localhost:5000/api/data
+- **Backend**: http://localhost:5000/api/data
 
-## Configuration Notes
-- Both projects listen on `0.0.0.0` for Docker compatibility.
-- The frontend connects to the backend via `http://localhost:5000` from the browser context.
+---
 
+## 🐳 Docker Hub Integration
+
+### 1. Build & Tag
+The `docker-compose.yml` uses the `DOCKER_HUB_USER` from your `.env` to name the images.
+```bash
+docker compose build
+```
+
+### 2. Push to Docker Hub
+Log in to Docker Hub and push your images:
+```bash
+docker login
+docker compose push
+```
+
+---
+
+## 📝 Configuration (Env Variables)
+
+| Variable | Description | Default |
+|----------|-------------|---------|
+| `BACKEND_PORT` | Port for the backend service | `5000` |
+| `FRONTEND_PORT` | Port for the frontend service | `3002` |
+| `VITE_BACKEND_URL` | URL browser uses to call API | `http://localhost:5000` |
+| `DOCKER_HUB_USER` | Your Docker Hub Username | `yourusername` |
+
+---
+
+## 🛡️ License
+ISC

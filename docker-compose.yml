@@ -1,5 +1,6 @@
 services:
   backend:
+    image: ${DOCKER_HUB_USER:-yourusername}/sample-backend:latest
     build:
       context: ./backend
       dockerfile: Dockerfile
@@ -21,6 +22,7 @@ services:
       - app-network
 
   frontend:
+    image: ${DOCKER_HUB_USER:-yourusername}/sample-frontend:latest
     build:
       context: ./frontend
       dockerfile: Dockerfile
